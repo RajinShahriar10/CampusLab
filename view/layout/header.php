@@ -12,6 +12,7 @@ $themeLabel = $currentTheme === "light" ? "dark" : "light";
 	<title><?php echo $pageTitle; ?></title>
 	<link rel="stylesheet" href="<?php echo $cssPath; ?>">
 	<link rel="stylesheet" href="<?php echo $themeCssPath; ?>">
+	<?php if (isset($extraHead)) { echo $extraHead; } ?>
 </head>
 <body>
 	<div class="container">

@@ -17,6 +17,32 @@ class StudentModel
 		return $list;
 	}
 
+	function getAvailableEquipment($lab, $category, $search) {
+		// live availability search used by the AJAX endpoint
+		$db = new DBConn();
+		$conn = $db->connect();
+		$sql = "SELECT id, name, lab, category, status FROM equipment WHERE status = 'Available' ORDER BY id ASC";
+		$result = $conn->query($sql);
+		$list = [];
+		if ($result && $result->num_rows > 0) {
+			$all = $result->fetch_all(MYSQLI_ASSOC);
+			for ($i = 0; $i < count($all); $i++) {
+				$item = $all[$i];
+				if ($lab !== "" && $item['lab'] !== $lab) {
+					continue;
+				}
+				if ($category !== "" && $item['category'] !== $category) {
+					continue;
+				}
+				if ($search !== "" && stripos($item['name'], $search) === false && stripos($item['lab'], $search) === false && stripos($item['category'], $search) === false) {
+					continue;
+				}
+				$list[] = $item;
+			}
+		}
+		return $list;
+	}
+
 	function getReservationsByEmail($email) {
 		$db = new DBConn();
 		$conn = $db->connect();

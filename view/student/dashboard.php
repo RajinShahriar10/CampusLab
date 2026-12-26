@@ -20,6 +20,7 @@ if (count($reservations) > 0) {
 $pageTitle = "Student Dashboard";
 $assetPrefix = "../../";
 $cssPath = "../../assets/css/style.css";
+$extraHead = '<script src="../../assets/js/equipment-ajax.js"></script>';
 $sidebarText = "Student";
 $menuLinks = [
 	["text" => "Dashboard", "href" => "dashboard.php", "active" => true],
@@ -98,6 +99,45 @@ require_once("../layout/header.php");
 				}
 				?>
 			</div>
+
+			<br />
+			<fieldset>
+				<legend>Live Equipment Availability (AJAX)</legend>
+				<label for="ajax-lab">Lab:</label>
+				<select id="ajax-lab">
+					<option value="">All labs</option>
+					<option value="IEC Lab">IEC (Introduction to Electrical Circuits) Lab</option>
+					<option value="Electronic Device Lab">Electronic Device Lab</option>
+					<option value="Digital Logic and Circuits Lab">Digital Logic and Circuits Lab</option>
+					<option value="Microprocessor Lab">Microprocessor Lab</option>
+				</select>
+				<br />
+				<label for="ajax-category">Category:</label>
+				<select id="ajax-category">
+					<option value="">All categories</option>
+					<option value="Measuring Instrument">Measuring Instrument</option>
+					<option value="Power Supply">Power Supply</option>
+					<option value="Signal Generator">Signal Generator</option>
+					<option value="Trainer Kit">Trainer Kit</option>
+					<option value="Microcontroller Board">Microcontroller Board</option>
+				</select>
+				<br />
+				<label for="ajax-search">Search:</label>
+				<input type="text" id="ajax-search" placeholder="e.g. Oscilloscope, Multimeter" />
+				<br />
+				<button type="button" onclick="fetchEquipmentAvailability()">Load Live Availability</button>
+				<br />
+				<br />
+				<table id="availability_table">
+					<tr>
+						<th>Name</th>
+						<th>Lab</th>
+						<th>Category</th>
+						<th>Status</th>
+						<th>Action</th>
+					</tr>
+				</table>
+			</fieldset>
 			<br />
 			<a href="../../controller/themeController.php?currentPage=student/dashboard">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
 <?php require_once("../layout/footer.php"); ?>

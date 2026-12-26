@@ -1,16 +1,12 @@
 <?php
-session_start();
+require_once("./auth.php");
 require_once("../../model/StudentModel.php");
-
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || !isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
-	header("Location: ../login.php?loginerror=Please login as student first");
-	exit();
-}
 
 $studentModel = new StudentModel();
 $reservations = $studentModel->getReservationsByEmail($_SESSION['email']);
 
 $pageTitle = "My Reservations";
+$assetPrefix = "../../";
 $cssPath = "../../assets/css/style.css";
 $sidebarText = "Student";
 $menuLinks = [
@@ -85,4 +81,6 @@ require_once("../layout/header.php");
 			<h3 id="qr-code">Check-in QR Code</h3>
 			<img src="../../assets/images/dummy qr.jpeg" alt="Check-in QR code" width="120" height="120" />
 			<p>Show this QR code to the Lab Technician.</p>
+			<br />
+			<a href="../../controller/themeController.php?currentPage=student/my-reservations">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
 <?php require_once("../layout/footer.php"); ?>

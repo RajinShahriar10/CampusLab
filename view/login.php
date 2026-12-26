@@ -5,7 +5,10 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true && isset($_
 	exit();
 }
 
+$currentTheme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : "light";
+
 $pageTitle = "Login";
+$assetPrefix = "../";
 $cssPath = "../assets/css/style.css";
 $sidebarText = "Laboratory and Equipment Reservation System";
 $menuLinks = [
@@ -33,9 +36,15 @@ require_once("./layout/header.php");
 				<input type="submit" value="Login" />
 			</form>
 			<br />
+			<span style="color: red;"><?php echo isset($_SESSION['login_error']) ? $_SESSION['login_error'] : ''; ?></span>
 			<span style="color: red;"><?php echo isset($_GET['loginerror']) ? $_GET['loginerror'] : ''; ?></span>
 			<span style="color: green;"><?php echo isset($_GET['message']) ? $_GET['message'] : ''; ?></span>
 
 			<p>Dont have an account? <a href="register.php">Register</a></p>
 			<p><a href="../common/forgot-password.html">Forgot Password?</a></p>
-<?php require_once("./layout/footer.php"); ?>
+			<br />
+			<a href="../controller/themeController.php?currentPage=login">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
+<?php
+$_SESSION['login_error'] = "";
+require_once("./layout/footer.php");
+?>

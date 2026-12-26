@@ -5,6 +5,8 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true && isset($_
 	exit();
 }
 
+$currentTheme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : "light";
+
 $namePrev = isset($_SESSION['name_prev']) ? $_SESSION['name_prev'] : "";
 $studentIdPrev = isset($_SESSION['student_id_prev']) ? $_SESSION['student_id_prev'] : "";
 $emailPrev = isset($_SESSION['email_prev']) ? $_SESSION['email_prev'] : "";
@@ -13,6 +15,7 @@ $departmentPrev = isset($_SESSION['department_prev']) ? $_SESSION['department_pr
 $rolePrev = isset($_SESSION['role_prev']) ? $_SESSION['role_prev'] : "";
 
 $pageTitle = "Register";
+$assetPrefix = "../";
 $cssPath = "../assets/css/style.css";
 $sidebarText = "Laboratory and Equipment Reservation System";
 $menuLinks = [
@@ -84,4 +87,6 @@ require_once("./layout/header.php");
 				<input type="reset" />
 			</form>
 			<p>Already have an account? <a href="login.php">Login</a></p>
+			<br />
+			<a href="../controller/themeController.php?currentPage=register">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
 <?php require_once("./layout/footer.php"); ?>

@@ -3,11 +3,10 @@
 <head>
 	<title>Login</title>
 	<link rel="stylesheet" href="../assets/css/style.css">
-
 </head>
 <body>
 
-	<div class="app-layout">
+	<div class="container">
 		<div class="sidebar">
 			
 			<h1>CampusLab</h1>
@@ -17,28 +16,32 @@
 		<div class="main-content">
 			<h2>Login</h2>
 
-			<form action="#" method="post">
+			<form id="login-form" action="#" method="post">
 
 				<fieldset>
 					<legend>Login</legend>
 					<label for="login-id">Email / Student ID:</label>
 					<input type="text" id="login-id" name="login_id" placeholder="Enter your email or student ID" required />
+					<span class="error" id="login-id-error"></span>
 					<br />
 					<label for="password">Password:</label>
 					<input type="password" id="password" name="password" placeholder="Enter your password" minlength="8" required />
+					<span class="error" id="password-error"></span>
 					<br />
 					<input type="checkbox" id="remember-me" name="remember_me" /> Remember me
 					<br />
 				</fieldset>
 				<br />
 				<input type="submit" value="Login" />
+				<span class="success" id="login-message"></span>
 			</form>
 
-			<p>Dont have an account?<a href="register.html">Register</a></p>
+			<p>Dont have an account? <a href="register.html">Register</a></p>
 			<p><a href="forgot-password.html">Forgot Password?</a></p>
 	</div>
 	</div>
 		<script src="../assets/js/common-data.js"></script>
+		<script src="../assets/js/validation.js"></script>
 	    <script src="../assets/js/login.js"></script>
 </body>
 </html>

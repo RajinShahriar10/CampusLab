@@ -14,11 +14,12 @@
 			<p>Student</p>
 
 			<ul>
-				<li><a href="dashboard.html" >Dashboard</a></li>
-				<li><a href="equipment-catalogue.html">Book Equipment</a></li>
-				<li><a href="my-reservations.html">My Reservations</a></li>
-				<li><a href="report-fault.html" >Report Fault</a></li>
-				<li><a href="../common/profile.html" >Profile</a></li>
+				<li><a  href="dashboard.html">Dashboard</a></li>
+				<li><a class="active" href="equipment-catalogue.html">Book Equipment</a></li>
+				<li><a  href="my-reservations.html">My Reservations</a></li>
+				<li><a  href="report-fault.html">Report Fault</a></li>
+				<li><a  href="session-feedback.html">Session Feedback</a></li>
+				<li><a href="../common/profile.html">Profile</a></li>
 			</ul>
 
 		</div>
@@ -57,6 +58,7 @@
 					<br />
 
 					<input type="submit" value="Search" />
+					<input type="reset" value="Reset" id="filter-reset" />
 				
 				</fieldset>
 
@@ -75,27 +77,34 @@
 					<select id="equipment-id" name="equipment_id" required>
 						<option value="">Select equipment</option>
 						</select>
+					<span class="error" id="equipment-id-error"></span>
 
 					<br />
 
 					<label for="booking-date">Date:</label>
 					<input type="date" id="booking-date" name="booking_date" required />
+					<span class="error" id="booking-date-error"></span>
 					<br />
 					<label for="start-time">Start Time:</label>
 					<input type="time" id="start-time" name="start_time" required />
+					<span class="error" id="start-time-error"></span>
 					<br />
 					<label for="end-time">End Time:</label>
 					<input type="time" id="end-time" name="end_time" required />
+					<span class="error" id="end-time-error"></span>
 					<br />
 					<label for="purpose">Purpose:</label>
 					<br />
 					<textarea id="purpose" name="purpose" rows="3" cols="40" maxlength="250" placeholder="Why do you need this equipment?" required></textarea>
+					<span class="error" id="purpose-error"></span>
 					<br />
 					<input type="checkbox" id="agree-rules" name="agree_rules" required /> Agree to the lab rules
+					<span class="error" id="agree-rules-error"></span>
 					<br />
 					<br />
 					<button type="submit">Submit Request</button>
 					<button type="reset">Reset</button>
+					<span class="success" id="booking-message"></span>
 
 				   </fieldset>
 			</form>
@@ -105,6 +114,7 @@
 
 
 	<script src="../assets/js/data.js"></script>
+	<script src="../assets/js/validation.js"></script>
 	<script src="../assets/js/equipment-catalogue.js"></script>
 	
 </body>

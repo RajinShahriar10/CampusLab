@@ -14,19 +14,20 @@
 			<p>Student</p>
 
 			<ul>
-				<li><a href="dashboard.html" >Dashboard</a></li>
-				<li><a href="equipment-catalogue.html">Book Equipment</a></li>
-				<li><a href="my-reservations.html" >My Reservations</a></li>
-				<li><a href="report-fault.html" >Report Fault</a></li>
+				<li><a class="active" href="dashboard.html">Dashboard</a></li>
+				<li><a  href="equipment-catalogue.html">Book Equipment</a></li>
+				<li><a  href="my-reservations.html">My Reservations</a></li>
+				<li><a  href="report-fault.html">Report Fault</a></li>
+				<li><a  href="session-feedback.html">Session Feedback</a></li>
 				<li><a href="../common/profile.html">Profile</a></li>
 			</ul>
 		</div>
 		<div class="main-content">
 			<h2>Student Dashboard</h2>
 			<h3>Next Reservation</h3>
-			<p id="next-reservation" ></p>
+			<p id="next-reservation"></p>
 			<h3>Pending Requests</h3>
-			<p id="pending-count" ></p>
+			<p id="pending-count"></p>
 			<h3>My Reservations</h3>
 			<p><a href="my-reservations.html">View QR for approved reservations</a></p>
 			<br />
@@ -40,17 +41,17 @@
 						<option value="">All labs</option>
 						<option value="1">IEC (Introduction to Electrical Circuits) Lab</option>
 						<option value="2">Electronic Device Lab</option>
-						<option value="3" >Digital Logic Circuit Lab</option>
-						<option value="4" >Microprocessor Lab</option>
+						<option value="3">Digital Logic Circuit Lab</option>
+						<option value="4">Microprocessor Lab</option>
 					</select>
 					<br />
 
 					<label for="category">Category:</label>
 					<select id="category" name="category">
 						<option value="">All categories</option>
-						<option value="measuring_instrument" >Measuring Instrument</option>
+						<option value="measuring_instrument">Measuring Instrument</option>
 						<option value="power_supply">Power Supply</option>
-						<option value="signal_generator" >Signal Generator</option>
+						<option value="signal_generator">Signal Generator</option>
 						<option value="trainer_kit">Trainer Kit</option>
 						<option value="microcontroller_board">Microcontroller Board</option>
 					</select>
@@ -58,11 +59,14 @@
 
 					<label for="search-date">Date:</label>
 					<input type="date" id="search-date" name="search_date" />
+					<span class="error" id="search-date-error"></span>
 					<br />
 					<label for="search-time">Time:</label>
 					<input type="time" id="search-time" name="search_time" />
+					<span class="error" id="search-time-error"></span>
 					<br />
 					<input type="submit" value="Search" />
+					<span class="success" id="availability-message"></span>
 				</fieldset>
 
 			</form>
@@ -74,6 +78,7 @@
 	</div>
 
 	<script src="../assets/js/data.js"></script>
+	<script src="../assets/js/validation.js"></script>
 	<script src="../assets/js/dashboard.js"></script>
 	
 </body>

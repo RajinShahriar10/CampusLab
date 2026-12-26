@@ -11,11 +11,12 @@
 			<h1>CampusLab</h1>
 			<p>Student</p>
 			<ul>
-				<li><a href="dashboard.html" >Dashboard</a></li>
-				<li><a href="equipment-catalogue.html" >Book Equipment</a></li>
-				<li><a href="my-reservations.html">My Reservations</a></li>
-				<li><a href="report-fault.html">Report Fault</a></li>
-				<li><a href="../common/profile.html" >Profile</a></li>
+				<li><a  href="dashboard.html">Dashboard</a></li>
+				<li><a  href="equipment-catalogue.html">Book Equipment</a></li>
+				<li><a  href="my-reservations.html">My Reservations</a></li>
+				<li><a class="active" href="report-fault.html">Report Fault</a></li>
+				<li><a  href="session-feedback.html">Session Feedback</a></li>
+				<li><a href="../common/profile.html">Profile</a></li>
 			</ul>
 		</div>
 
@@ -29,6 +30,7 @@
 					<select id="reservation-id" name="reservation_id" required>
 						<option value="">Select a past reservation</option>
 					</select>
+					<span class="error" id="reservation-id-error"></span>
 					<br />
 					<label for="fault-type">Fault Type:</label>
 					<select id="fault-type" name="fault_type" required>
@@ -40,6 +42,7 @@
 						<option value="physical_damage">Physical damage</option>
 						<option value="other">Other</option>
 					</select>
+					<span class="error" id="fault-type-error"></span>
 					<br />
 					<label>Severity:</label>
 					<br />
@@ -48,19 +51,23 @@
 					<input type="radio" id="severity-medium" name="severity" value="medium" /> Medium
 					<br />
 					<input type="radio" id="severity-high" name="severity" value="high" /> High
+					<span class="error" id="severity-error"></span>
 					<br />
 					<label for="description">Description:</label>
 					<br />
 					<textarea id="description" name="description" rows="5" cols="40" minlength="20" maxlength="500" placeholder="Write at least 20 characters" required></textarea>
+					<span class="error" id="description-error"></span>
 					<br />
 					<label for="fault-photo">Fault Photo:</label>
 					<input type="file" id="fault-photo" name="fault_photo" accept="image/*" />
+					<span class="error" id="fault-photo-error"></span>
 					<br />
 					<label>Is the equipment still usable:</label>
 					<br />
 					<input type="radio" id="still-usable-yes" name="still_usable" value="yes" required /> Yes
 					<br />
 					<input type="radio" id="still-usable-no" name="still_usable" value="no" /> No
+					<span class="error" id="still-usable-error"></span>
 					<br />
 					<br />
 					<input type="submit" value="Submit Report" />
@@ -73,6 +80,7 @@
 	</div>
 
 	<script src="../assets/js/data.js"></script>
+	<script src="../assets/js/validation.js"></script>
 	<script src="../assets/js/report-fault.js"></script>
 	
 </body>

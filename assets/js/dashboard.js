@@ -49,4 +49,73 @@ function addEquipmentCard(item) {
 	availability_list.appendChild(hr);
 }
 
-equipment.forEach(addEquipmentCard);
+function showEquipment(list) {
+	availability_list.innerHTML = "";
+	if (list.length === 0) {
+		let msg = document.createElement('p');
+		msg.innerText = "No equipment found.";
+		availability_list.appendChild(msg);
+		return;
+	}
+	list.forEach(addEquipmentCard);
+}
+
+showEquipment(equipment);
+
+function filterEquipment() {
+	let labValue = document.getElementById('lab-id').value;
+	let categoryValue = document.getElementById('category').value;
+
+	let filtered = [];
+	for (let i = 0; i < equipment.length; i++) {
+		let item = equipment[i];
+		let ok = true;
+
+		if (labValue === "1" && item.lab !== "IEC Lab") { ok = false; }
+		if (labValue === "2" && item.lab !== "Electronic Device Lab") { ok = false; }
+		if (labValue === "3" && item.lab !== "Digital Logic and Circuits Lab") { ok = false; }
+		if (labValue === "4" && item.lab !== "Microprocessor Lab") { ok = false; }
+
+		if (categoryValue !== "") {
+			let cat = item.category.toLowerCase().replace(/ /g, "_");
+			if (cat !== categoryValue) { ok = false; }
+		}
+
+		if (ok) {
+			filtered.push(item);
+		}
+	}
+	showEquipment(filtered);
+}
+
+function validateAvailability() {
+	clearErrors();
+	let searchDate = document.getElementById('search-date').value;
+	let searchTime = document.getElementById('search-time').value;
+	let valid = true;
+
+	if (searchDate !== "" && isPastDate(searchDate)) {
+		showError('search-date', "Date cannot be in the past.");
+		valid = false;
+	}
+
+	if (searchTime !== "" && (searchTime < LAB_OPEN || searchTime > LAB_CLOSE)) {
+		showError('search-time', "Time must be within lab hours (09:00 - 17:00).");
+		valid = false;
+	}
+
+	let message = document.getElementById('availability-message');
+	if (valid) {
+		filterEquipment();
+		message.innerText = "Showing available equipment.";
+	} else {
+		message.innerText = "";
+	}
+	return false;
+}
+
+let availabilityForm = document.getElementById('availability-form');
+availabilityForm.addEventListener('submit', function(event) {
+	event.preventDefault();
+	validateAvailability();
+});

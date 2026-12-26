@@ -12,16 +12,18 @@
 			<p>Student</p>
 
 			<ul>
-				<li><a href="dashboard.html" >Dashboard</a></li>
-				<li><a href="equipment-catalogue.html">Book Equipment</a></li>
-				<li><a href="my-reservations.html">My Reservations</a></li>
-				<li><a href="report-fault.html" >Report Fault</a></li>
-				<li><a href="../common/profile.html" >Profile</a></li>
+				<li><a  href="dashboard.html">Dashboard</a></li>
+				<li><a  href="equipment-catalogue.html">Book Equipment</a></li>
+				<li><a class="active" href="my-reservations.html">My Reservations</a></li>
+				<li><a  href="report-fault.html">Report Fault</a></li>
+				<li><a  href="session-feedback.html">Session Feedback</a></li>
+				<li><a href="../common/profile.html">Profile</a></li>
 			</ul>
 		</div>
 
 		<div class="main-content">
 			<h2>My Reservations</h2>
+			<p id="reservation-message" class="success"></p>
 			<h3>Upcoming Reservations</h3>
 			<div id="upcoming"></div>
 			<br />
@@ -36,6 +38,7 @@
         </div>
 
 	<script src="../assets/js/data.js"></script>
+	<script src="../assets/js/validation.js"></script>
 	<script src="../assets/js/my-reservations.js"></script>
 	
 </body>

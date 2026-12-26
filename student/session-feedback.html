@@ -12,11 +12,12 @@
 			<p>Student</p>
 
 			<ul>
-				<li><a href="dashboard.html" >Dashboard</a></li>
-				<li><a href="equipment-catalogue.html">Book Equipment</a></li>
-				<li><a href="my-reservations.html" >My Reservations</a></li>
-				<li><a href="report-fault.html">Report Fault</a></li>
-				<li><a href="../common/profile.html" >Profile</a></li>
+				<li><a  href="dashboard.html">Dashboard</a></li>
+				<li><a  href="equipment-catalogue.html">Book Equipment</a></li>
+				<li><a  href="my-reservations.html">My Reservations</a></li>
+				<li><a  href="report-fault.html">Report Fault</a></li>
+				<li><a class="active" href="session-feedback.html">Session Feedback</a></li>
+				<li><a href="../common/profile.html">Profile</a></li>
 			</ul>
 
 		</div>
@@ -30,6 +31,7 @@
 					<select id="reservation-id" name="reservation_id" required>
 						<option value="">Select a reservation</option>
 					</select>
+					<span class="error" id="reservation-id-error"></span>
 					<br />
 					<label>Rating (1 = poor, 5 = excellent):</label>
 					<br />
@@ -42,6 +44,7 @@
 					<input type="radio" id="rating-4" name="rating" value="4" /> 4
 					<br />
 					<input type="radio" id="rating-5" name="rating" value="5" /> 5
+					<span class="error" id="rating-error"></span>
 					<br />
 					<label for="equipment-condition">Equipment Condition:</label>
 					<select id="equipment-condition" name="equipment_condition" required>
@@ -51,6 +54,7 @@
 						<option value="fair">Fair</option>
 						<option value="poor">Poor</option>
 					</select>
+					<span class="error" id="equipment-condition-error"></span>
 
 					<br />
 					<label>Was the technician helpful:</label>
@@ -58,10 +62,12 @@
 					<input type="radio" id="technician-helpful-yes" name="technician_helpful" value="yes" required /> Yes
 					<br />
 					<input type="radio" id="technician-helpful-no" name="technician_helpful" value="no" /> No
+					<span class="error" id="technician-helpful-error"></span>
 					<br />
 					<label for="comments">Comments:</label>
 					<br />
 					<textarea id="comments" name="comments" rows="4" cols="40" maxlength="500"></textarea>
+					<span class="error" id="comments-error"></span>
 					<br />
 					<input type="submit" value="Submit Feedback" />
 					<input type="reset" />
@@ -74,6 +80,7 @@
 	</div>
 
 	<script src="../assets/js/data.js"></script>
+	<script src="../assets/js/validation.js"></script>
 	<script src="../assets/js/session-feedback.js"></script>
 
 </body>

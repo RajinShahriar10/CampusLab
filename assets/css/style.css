@@ -720,3 +720,22 @@ td input[type="text"], td input[type="date"], td input[type="time"], td select {
 .change-password button, .change-password input[type="submit"] {
     margin-top: 10px;
 }
+/* validation feedback */
+.error{
+	color: #dc2626;
+	font-size: 12px;
+	display: inline-block;
+	margin-left: 6px;
+}
+.success{
+	color: #15803d;
+	font-weight: bold;
+}
+.invalid{
+	border-color: #dc2626 !important;
+	background-color: #fef2f2;
+}
+#fault-message, #feedback-message{
+	font-weight: bold;
+	margin-top: 10px;
+}

@@ -15,14 +15,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 		$_SESSION['role'] = $user['role'];
 		$_SESSION['last_login'] = date("d-m-Y H:i:s", time());
 
+		// cookie (taught): remember theme preference, default light
+		if (!isset($_COOKIE['theme'])) {
+			setcookie("theme", "light", time() + 3600 * 24 * 30, "/");
+		}
+
+		// RBAC: only student role can access student module
 		if ($user['role'] === 'student') {
 			header("Location: ../view/student/dashboard.php");
 		} else {
-			header("Location: ../view/login.php?loginerror=This account role is not available in student module");
+			$_SESSION['login_error'] = "Access denied. This module is for students only.";
+			header("Location: ../view/login.php");
 		}
 		exit();
 	} else {
-		header("Location: ../view/login.php?loginerror=Email or Password did not match");
+		$_SESSION['login_error'] = "Email or Password did not match";
+		header("Location: ../view/login.php");
 		exit();
 	}
 } else {

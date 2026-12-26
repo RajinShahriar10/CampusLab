@@ -1,11 +1,6 @@
 <?php
-session_start();
+require_once("./auth.php");
 require_once("../../model/StudentModel.php");
-
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || !isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
-	header("Location: ../login.php?loginerror=Please login as student first");
-	exit();
-}
 
 $studentModel = new StudentModel();
 $equipmentList = $studentModel->getEquipment();
@@ -23,6 +18,7 @@ if (count($reservations) > 0) {
 }
 
 $pageTitle = "Student Dashboard";
+$assetPrefix = "../../";
 $cssPath = "../../assets/css/style.css";
 $sidebarText = "Student";
 $menuLinks = [
@@ -37,6 +33,8 @@ $menuLinks = [
 require_once("../layout/header.php");
 ?>
 			<h2>Student Dashboard</h2>
+			<p>Welcome, <?php echo $_SESSION['name']; ?> (<?php echo $_SESSION['email']; ?>)</p>
+			<p>You last logged in on: <?php echo isset($_SESSION['last_login']) ? $_SESSION['last_login'] : ""; ?></p>
 			<h3>Next Reservation</h3>
 			<p><?php echo $nextReservation; ?></p>
 			<h3>Pending Requests</h3>
@@ -100,4 +98,6 @@ require_once("../layout/header.php");
 				}
 				?>
 			</div>
+			<br />
+			<a href="../../controller/themeController.php?currentPage=student/dashboard">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
 <?php require_once("../layout/footer.php"); ?>

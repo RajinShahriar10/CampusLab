@@ -1,17 +1,13 @@
 <?php
-session_start();
+require_once("./auth.php");
 require_once("../../model/StudentModel.php");
-
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true || !isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
-	header("Location: ../login.php?loginerror=Please login as student first");
-	exit();
-}
 
 $studentModel = new StudentModel();
 $equipmentList = $studentModel->getEquipment();
 $selectedEquipment = isset($_GET['equipment_id']) ? $_GET['equipment_id'] : "";
 
 $pageTitle = "Equipment Catalogue";
+$assetPrefix = "../../";
 $cssPath = "../../assets/css/style.css";
 $sidebarText = "Student";
 $menuLinks = [
@@ -137,4 +133,6 @@ require_once("../layout/header.php");
 					<span style="color: green;"><?php echo isset($_GET['message']) ? $_GET['message'] : ""; ?></span>
 				</fieldset>
 			</form>
+			<br />
+			<a href="../../controller/themeController.php?currentPage=student/equipment-catalogue">Switch to <?php echo $currentTheme === "light" ? "dark" : "light" ?> mode</a>
 <?php require_once("../layout/footer.php"); ?>
